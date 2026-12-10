@@ -1,0 +1,48 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": [
+          "**/*.css",
+          "@fontsource*/**",
+          "@testing-library/jest-dom/vitest"
+        ]
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 500,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ]
+  },
+  "settings": {
+    "react": {
+      "version": "19"
+    }
+  },
+  "env": {
+    "builtin": true,
+    "es2024": true,
+    "browser": true
+  },
+  "ignorePatterns": [
+    "dist/**",
+    ".output/**",
+    "src/routeTree.gen.ts",
+    "src/components/shadcn/**",
+    "src/paraglide/**",
+    "test-results/**",
+    "playwright-report/**"
+  ]
+}

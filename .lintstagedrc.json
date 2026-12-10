@@ -1,0 +1,7 @@
+{
+  "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}": [
+    "oxfmt --no-error-on-unmatched-pattern",
+    "oxlint --fix --no-error-on-unmatched-pattern"
+  ],
+  "*.{json,jsonc,md,css,html,yaml,yml}": "oxfmt --no-error-on-unmatched-pattern"
+}

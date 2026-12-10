@@ -1,0 +1,45 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static SPA: Netlify only serves dist/client, no functions or SSR.
+[build]
+command = "pnpm build:prod"
+publish = "dist/client"
+
+[build.environment]
+NODE_VERSION = "22"
+
+# Previews and branch deploys use the development env (VITE_APP_ENV etc.).
+[context.deploy-preview]
+command = "pnpm build:dev"
+
+[context.branch-deploy]
+command = "pnpm build:dev"
+
+# SPA fallback: any path that isn't a file gets index.html, so a refresh on
+# /users/123 works. Real files (assets, favicon) are served first.
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+# Hashed file names: safe to cache forever.
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# Security headers on every response. The Content-Security-Policy for scripts
+# and connections is a <meta> in index.html (scripts/postbuild.ts); this one
+# only adds frame-ancestors, which a <meta> can't set: no other site may put
+# the app in a frame (clickjacking). Both policies apply together.
+# index.html needs no Cache-Control here: Netlify already serves HTML with
+# max-age=0, must-revalidate, so a deploy reaches open tabs on their next load.
+[[headers]]
+for = "/*"
+[headers.values]
+Content-Security-Policy = "frame-ancestors 'none'"
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Strict-Transport-Security = "max-age=31536000"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"

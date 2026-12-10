@@ -1,0 +1,32 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# typescript
+*.tsbuildinfo
+
+# paraglide (generated from messages/)
+src/paraglide
+project.inlang/cache
+project.inlang/.gitignore
+
+# tests
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+/coverage
