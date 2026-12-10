@@ -5,7 +5,7 @@ import { PageTransition } from "@/components/common/page-transition"
 /**
  * ─── PublicLayout ────────────────────────────────────────────────────────────
  *
- * Pages anyone can open, logged in or not (e.g. a CSAT survey link).
+ * Pages anyone can open, logged in or not (e.g. an about or landing page).
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export function PublicLayout() {

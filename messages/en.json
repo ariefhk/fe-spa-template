@@ -24,8 +24,8 @@
   "error_go_to_dashboard": "Go to dashboard",
   "home_title": "Dashboard",
   "home_description": "You are logged in. Pages under routes/_app/ require a session.",
-  "csat_title": "Customer satisfaction survey",
-  "csat_description": "Public page: open to everyone, logged in or not.",
+  "about_title": "About",
+  "about_description": "Public page: open to everyone, logged in or not.",
   "not_found_title": "404",
   "not_found_description": "The requested page could not be found."
 }

@@ -62,18 +62,24 @@ test("the CSP blocks an injected inline script", async ({
  * contrast); keyboard use and screen reader flow still need a manual check.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-for (const path of ["/login", "/csat", "/does/not/exist"]) {
+for (const path of ["/login", "/about", "/does/not/exist"]) {
   test(`${path} has no accessibility violations`, async ({ page }) => {
     /*
-     * ─── Reduced motion ──────────────────────────────────────────────────────
+     * ─── Page fade-in ────────────────────────────────────────────────────────
      *
-     * Skips the page fade-in: axe measuring contrast mid-fade reports
-     * half-transparent text as too light.
+     * axe measuring contrast mid-fade reports half-transparent text as too
+     * light. Reduced motion only drops the slide (Motion keeps opacity
+     * animations), so wait until every faded element is fully opaque.
      * ─────────────────────────────────────────────────────────────────────────
      */
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto(path)
     await page.waitForLoadState("networkidle")
+    await page.waitForFunction(() =>
+      Array.from(document.querySelectorAll("[style*='opacity']")).every(
+        (el) => getComputedStyle(el).opacity === "1"
+      )
+    )
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

@@ -1,11 +1,11 @@
 /**
  * ─── Token storage ───────────────────────────────────────────────────────────
  *
- * Same key and plain-string format as care-admin-fe, so a token saved by one
- * app is readable by the other on the same origin.
+ * The token is stored as a plain string. Change the key if another app on the
+ * same origin must share (or must not share) the login.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-const TOKEN_KEY = "nolimit_care_token"
+const TOKEN_KEY = "auth_token"
 
 export const authStorage = {
   getToken: () => localStorage.getItem(TOKEN_KEY),

@@ -24,8 +24,8 @@
   "error_go_to_dashboard": "Ke dasbor",
   "home_title": "Dasbor",
   "home_description": "Anda sudah masuk. Halaman di routes/_app/ memerlukan sesi.",
-  "csat_title": "Survei kepuasan pelanggan",
-  "csat_description": "Halaman publik: terbuka untuk semua orang, sudah masuk atau belum.",
+  "about_title": "Tentang",
+  "about_description": "Halaman publik: terbuka untuk semua orang, sudah masuk atau belum.",
   "not_found_title": "404",
   "not_found_description": "Halaman yang diminta tidak ditemukan."
 }

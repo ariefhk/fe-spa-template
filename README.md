@@ -95,7 +95,7 @@ pnpm preview:prod   # build:prod, then serve dist/client on :4173
 - After a deploy, a tab still running the old `index.html` asks for chunks that no longer exist. [`client.tsx`](src/client.tsx) reloads the page once when that happens (`vite:preloadError`).
 - PM2's static server can't set headers: in production put nginx (below) in front of it, or serve `dist/client` from nginx directly.
 
-### PM2 (same server setup as care-admin-be)
+### PM2
 
 [`ecosystem.config.cjs`](ecosystem.config.cjs) serves `dist/client` with PM2's built-in static server, with SPA fallback on. It needs no extra dependencies, only `pm2` installed globally on the server.
 
@@ -186,7 +186,7 @@ src/
   routes/                  file-based routes, kept thin: they wire a URL to a page
     __root.tsx             <html> shell only
     $.tsx                  404 for unknown URLs
-    _public.tsx            layout + no guard        → _public/csat.tsx  = /csat
+    _public.tsx            layout + no guard        → _public/about.tsx = /about
     _auth.tsx              guard: logged-out only   → _auth/login.tsx   = /login
     _app.tsx               guard: logged-in only    → _app/index.tsx    = /
   components/
@@ -238,7 +238,7 @@ Folders and files starting with `_` are layout routes: they add a layout and a g
 - **Login, signup, forgot password:** add under `routes/_auth/`. Logged-in users are sent to `?redirect=` (or `/`).
 - **Anything behind login:** add under `routes/_app/`. Logged-out users are sent to `/login?redirect=<where they were>` and come back after logging in.
 
-Auth is a bearer token in localStorage (`nolimit_care_token`, same key and format as care-admin-fe), in [`features/auth/utils/auth-storage.ts`](src/features/auth/utils/auth-storage.ts). The axios client sends it as `Authorization: Bearer`, and on a 401 from any request except `/auth/*` it clears the token and goes to the login page.
+Auth is a bearer token in localStorage (`auth_token`), in [`features/auth/utils/auth-storage.ts`](src/features/auth/utils/auth-storage.ts). The axios client sends it as `Authorization: Bearer`, and on a 401 from any request except `/auth/*` it clears the token and goes to the login page.
 
 Unknown URLs are handled by the catch-all route `routes/$.tsx`, not only the root's `notFoundComponent`. In SPA mode the first render must show the same loading screen as the prerendered shell, and only lazily loaded routes do that; the root `notFoundComponent` would cause a hydration error on a refresh of an unknown URL.
 

@@ -1,7 +1,7 @@
 /**
  * ─── ApiResponse ─────────────────────────────────────────────────────────────
  *
- * Envelope every care-admin-be response is wrapped in: the data is in `payload`.
+ * Envelope every backend response is wrapped in: the data is in `payload`.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export type ApiResponse<TPayload> = {

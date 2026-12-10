@@ -19,7 +19,7 @@ test("a logged-out visitor is sent to login and back after logging in", async ({
 test("a refresh keeps the session", async ({ page }) => {
   await mockApi(page)
   await page.addInitScript(() =>
-    localStorage.setItem("nolimit_care_token", "e2e-token")
+    localStorage.setItem("auth_token", "e2e-token")
   )
   await page.goto("/")
   await page.reload()

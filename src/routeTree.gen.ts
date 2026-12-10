@@ -15,7 +15,7 @@ import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
-import { Route as PublicCsatRouteImport } from './routes/_public/csat'
+import { Route as PublicAboutRouteImport } from './routes/_public/about'
 
 const SplatRoute = SplatRouteImport.update({
   id: '/$',
@@ -44,9 +44,9 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRoute,
 } as any)
-const PublicCsatRoute = PublicCsatRouteImport.update({
-  id: '/csat',
-  path: '/csat',
+const PublicAboutRoute = PublicAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => PublicRoute,
 } as any)
 
@@ -54,13 +54,13 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/': typeof AppIndexRoute
   '/login': typeof AuthLoginRoute
-  '/csat': typeof PublicCsatRoute
+  '/about': typeof PublicAboutRoute
 }
 export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/': typeof AppIndexRoute
   '/login': typeof AuthLoginRoute
-  '/csat': typeof PublicCsatRoute
+  '/about': typeof PublicAboutRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,14 +69,14 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
-  '/_public/csat': typeof PublicCsatRoute
+  '/_public/about': typeof PublicAboutRoute
   '/_app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/$' | '/' | '/login' | '/csat'
+  fullPaths: '/$' | '/' | '/login' | '/about'
   fileRoutesByTo: FileRoutesByTo
-  to: '/$' | '/' | '/login' | '/csat'
+  to: '/$' | '/' | '/login' | '/about'
   id:
     | '__root__'
     | '/$'
@@ -84,7 +84,7 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/_public'
     | '/_auth/login'
-    | '/_public/csat'
+    | '/_public/about'
     | '/_app/'
   fileRoutesById: FileRoutesById
 }
@@ -139,11 +139,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_public/csat': {
-      id: '/_public/csat'
-      path: '/csat'
-      fullPath: '/csat'
-      preLoaderRoute: typeof PublicCsatRouteImport
+    '/_public/about': {
+      id: '/_public/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof PublicAboutRouteImport
       parentRoute: typeof PublicRoute
     }
   }
@@ -170,11 +170,11 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface PublicRouteChildren {
-  PublicCsatRoute: typeof PublicCsatRoute
+  PublicAboutRoute: typeof PublicAboutRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
-  PublicCsatRoute: PublicCsatRoute,
+  PublicAboutRoute: PublicAboutRoute,
 }
 
 const PublicRouteWithChildren =
